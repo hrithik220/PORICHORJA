@@ -1,0 +1,51 @@
+# Porichorja — repository level ignore rules
+
+# Environment / secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Laravel / PHP
+/web/vendor/
+/web/storage/*.key
+/web/storage/app/public/build
+/web/storage/framework/cache/data/
+/web/storage/framework/sessions/
+/web/storage/framework/views/
+/web/storage/logs/
+/web/.phpunit.cache/
+/web/bootstrap/cache/*.php
+
+# Build artifacts
+/web/public/build/
+/web/public/hot
+/web/public/storage
+
+# Simulator queue state (runtime)
+/simulator/.queue/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Large binary design artefacts — not part of the web platform source
+*.pptx
+*.key

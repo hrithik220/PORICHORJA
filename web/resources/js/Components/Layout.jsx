@@ -17,6 +17,7 @@ function navItemsFor(role, t) {
             { key: 'nav.clinics', href: '/admin/clinics' },
             { key: 'nav.devices', href: '/admin/devices' },
             { key: 'nav.users', href: '/admin/users' },
+            { key: 'nav.billing', href: '/billing' },
             { key: 'nav.admin', href: '/admin/usage' },
         );
     }
@@ -32,13 +33,14 @@ function navItemsFor(role, t) {
     if (role === 'clinic_operator') {
         items.push(
             { key: 'nav.patients', href: '/operator/patients' },
-            { key: 'nav.sessions', href: '/operator/sessions' },
+            { key: 'nav.sessions', href: '/operator/patients' },
+            { key: 'nav.billing', href: '/billing' },
         );
     }
 
     if (role === 'patient') {
         items.push(
-            { key: 'nav.readings', href: '/patient/readings' },
+            { key: 'nav.readings', href: '/patient' },
             { key: 'nav.sessions', href: '/patient/sessions' },
         );
     }

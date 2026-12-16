@@ -1,12 +1,24 @@
+import { useCallback, useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { useTranslations } from '../i18n';
 import Layout from '../Components/Layout';
 import { Card, OutcomeBadge, StatCard, EmptyState } from '../Components/ui';
+import usePolling from '../Hooks/usePolling';
 
 export default function Dashboard({ stats, recentSessions, latestReadings }) {
     const t = useTranslations(usePage().props.locale);
     const { auth } = usePage().props;
     const role = auth?.user?.role;
+
+    // Live updates: poll the dashboard endpoint and merge new sessions in.
+    const [liveSessions, setLiveSessions] = useState(recentSessions);
+
+    const applyLive = useCallback((payload) => {
+        if (!payload?.sessions) return;
+        setLiveSessions(payload.sessions);
+    }, []);
+
+    usePolling('/live/dashboard', applyLive, 8000);
 
     const parameterOrder = [
         'systolic_bp',
@@ -81,7 +93,7 @@ export default function Dashboard({ stats, recentSessions, latestReadings }) {
                 </Card>
 
                 <Card title={t('dashboard.recent_measurements')}>
-                    {recentSessions && recentSessions.length ? (
+                    {liveSessions && liveSessions.length ? (
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm">
                                 <thead className="text-xs uppercase tracking-wide text-slate-500">
@@ -92,7 +104,7 @@ export default function Dashboard({ stats, recentSessions, latestReadings }) {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
-                                    {recentSessions.map((session) => (
+                                    {liveSessions.map((session) => (
                                         <tr key={session.id}>
                                             <td className="py-2 pr-3">
                                                 <Link

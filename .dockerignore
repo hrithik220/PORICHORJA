@@ -1,0 +1,57 @@
+# Docker build context exclusions.
+#
+# This file lives at the repository root because that is the build context
+# used by both Dockerfiles:
+#
+#   docker build -f web/Dockerfile .
+#   docker build -f ml/Dockerfile .
+#
+# Docker only reads a .dockerignore from the root of the build context, so a
+# .dockerignore inside web/ or ml/ would have no effect.
+
+# Never bake secrets into an image.
+.env
+.env.*
+**/.env
+**/.env.*
+*.key
+*.pem
+*.crt
+*.p12
+
+# Version control and editor noise.
+.git
+.gitignore
+.github
+.idea
+.vscode
+*.swp
+.DS_Store
+
+# Documentation and design assets.
+*.pptx
+*.md
+!README.md
+
+# Dependencies are installed inside the image, never copied from the host.
+web/node_modules/
+web/vendor/
+web/public/build/
+ml/__pycache__/
+ml/**/__pycache__/
+ml/.venv/
+ml/venv/
+ml/.pytest_cache/
+
+# Local logs and caches.
+*.log
+web/storage/logs/
+web/storage/framework/cache/
+web/storage/framework/sessions/
+web/storage/framework/views/
+web/bootstrap/cache/*.php
+web/.phpunit.cache/
+
+# The simulator runs on the host against the deployed API.
+simulator/
+scripts/

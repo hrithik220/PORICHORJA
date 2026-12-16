@@ -17,6 +17,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Behind Render / Nginx the client IP arrives in a forwarded header.
+        // Trusting the proxy chain keeps Request::ip() — and therefore the
+        // audit log — pointing at the real client.
+        //
+        // env() is used rather than config() because this callback runs
+        // while the application is being configured, before the config
+        // repository is bound.
+        $trustedProxies = env('TRUSTED_PROXIES');
+
+        if (! empty($trustedProxies)) {
+            $middleware->trustProxies(
+                $trustedProxies === '*'
+                    ? '*'
+                    : array_map('trim', explode(',', (string) $trustedProxies)),
+            );
+        }
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             SetLocale::class,

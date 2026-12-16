@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\DeviceApiController;
+use App\Http\Middleware\AuthenticateDevice;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,5 +16,14 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('v1')->group(function () {
-    // Device endpoints are added in the device API phase.
+    Route::middleware(AuthenticateDevice::class)->group(function () {
+        Route::post('/device/session', [DeviceApiController::class, 'startSession'])
+            ->name('api.device.session.start');
+
+        Route::post('/device/readings', [DeviceApiController::class, 'uploadReadings'])
+            ->name('api.device.readings');
+
+        Route::post('/device/heartbeat', [DeviceApiController::class, 'heartbeat'])
+            ->name('api.device.heartbeat');
+    });
 });

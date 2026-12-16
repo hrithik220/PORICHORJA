@@ -36,6 +36,11 @@ npm-debug.log*
 /web/public/hot
 /web/public/storage
 
+# Runtime logs (local development servers)
+/ml/*.log
+/web/*.log
+/simulator/*.log
+
 # Simulator queue state (runtime)
 /simulator/.queue/
 

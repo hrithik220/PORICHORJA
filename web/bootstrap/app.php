@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\ShowDeviceKey;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -26,6 +27,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureUserHasRole::class,
         ]);
     })
+    ->withCommands([
+        ShowDeviceKey::class,
+    ])
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
